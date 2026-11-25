@@ -6,8 +6,8 @@
    PARAMETRI
    ---------------------------------------------------------
    MV allenamenti = mediaVoti x (PESO_BASE + PESO_PRESENZA x tassoPresenza)
-   Il risultato resta sempre nella scala 1-10: chi c'e' sempre tiene il
-   voto pieno, chi non si presenta mai perde al massimo il 30%.
+   Sia i voti delle sedute sia la MV sono limitati alla scala 1-10.
+   Chi c'e' sempre tiene la media piena dei suoi voti.
    La vecchia formula (bonus 5% per presenza, penalita' 10% per assenza)
    cresceva senza limite: a 20 allenamenti la media raddoppiava e a 10
    assenze si azzerava.
@@ -59,11 +59,15 @@ export function confrontaCrescente(a, b) {
   return tempoEvento(a) - tempoEvento(b);
 }
 
-export function estraiVoto(dati) {
+export function limitaVoto(valore) {
+  return Math.min(10, Math.max(1, valore));
+}
+
+export function estraiVoto(dati, tipo) {
   const raw = dati && (dati.votoFinale !== undefined ? dati.votoFinale : dati.voto);
   if (raw === "S.V.") return { sv: true, valore: NaN };
-  const n = parseFloat(raw);
-  return { sv: false, valore: isNaN(n) ? NaN : n };
+  const valore = parseFloat(raw);
+  return { sv: false, valore: tipo === "allenamento" ? limitaVoto(valore) : valore };
 }
 
 /* Nomi da mostrare nel dettaglio di UN evento: la rosa attuale piu' i
@@ -172,7 +176,7 @@ export function calcolaStatistiche(allenamentiCrescenti, partiteCrescenti, rosa)
       if (!dati) return;
 
       r.presenze++;
-      const { valore, sv } = estraiVoto(dati);
+      const { valore, sv } = estraiVoto(dati, "allenamento");
       if (sv) r.sv++;
 
       if (!isNaN(valore)) {
@@ -260,9 +264,8 @@ export function tassoPresenza(r) {
 
 export function mediaFinale(r, tipo) {
   const base = mediaVoti(r);
-  if (base === 0) return 0;
-  if (tipo === "partita") return base; // media pura, nessuna correzione
-  return base * (PESO_BASE + PESO_PRESENZA * tassoPresenza(r));
+  if (tipo === "partita" || !r.conteggioVoti) return base;
+  return limitaVoto(base * (PESO_BASE + PESO_PRESENZA * tassoPresenza(r)));
 }
 
 export function mediaUltimi(r, quanti) {

@@ -224,15 +224,17 @@ contrassegnati con un asterisco.
 ### Allenamento
 
 ```
-votoFinale = voto × (1 + (bonusAtletica + bonusPartitella) × 0.05)
-MV         = mediaVoti × (PESO_BASE + PESO_PRESENZA × tassoPresenza)
+votoFinale = limitaTra1e10(voto × (1 + (bonusAtletica + bonusPartitella) × 0.05))
+MV         = limitaTra1e10(mediaVoti × (PESO_BASE + PESO_PRESENZA × tassoPresenza))
 ```
 
 I due toggle Atletica e Partitella hanno tre stati (−5% / 0% / +5%) e si
 sommano: al massimo ±10% sul voto della seduta.
 
-La MV resta sempre nella scala 1-10: chi c'è sempre tiene il voto pieno,
-chi non si presenta mai perde al massimo il 30%.
+La media usa i voti finali delle sedute. Anche i voti storici vengono
+ricondotti alla scala 1-10 in lettura. Con tutte le presenze la MV coincide
+con la media dei voti. Per chi è senza voti, la MV viene mostrata come un
+trattino.
 
 Il tasso di presenza parte **dal primo allenamento in cui il giocatore
 compare**, così chi si aggrega a stagione iniziata non eredita assenze che

@@ -1,6 +1,6 @@
 // allenamenti_spa.js - inserimento e modifica delle pagelle di allenamento
 import { giocatori as listaGiocatori } from "./giocatori.js";
-import { dataEvento } from "./statistiche.js";
+import { dataEvento, limitaVoto } from "./statistiche.js";
 import {
     mostraAvviso,
     escapeHtml,
@@ -345,7 +345,7 @@ function raccogliAllenamento(data) {
         const bonusAtletica = stato("bonusAtletica");
         const bonusPartitella = stato("bonusPartitella");
         const bonusPercent = (bonusAtletica + bonusPartitella) * 0.05;
-        const votoFinale = parseFloat((voto * (1 + bonusPercent)).toFixed(2));
+        const votoFinale = Number(limitaVoto(voto * (1 + bonusPercent)).toFixed(2));
 
         const area = document.querySelector(
             'textarea[name="commento"][data-index="' + index + '"]'

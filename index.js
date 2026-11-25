@@ -179,7 +179,7 @@ function creaEvento(ev, tipo) {
       tr.className = index % 2 === 0 ? "riga-pari" : "riga-dispari";
 
       const dati = ev.giocatori && ev.giocatori[nome];
-      const { valore, sv } = estraiVoto(dati);
+      const { valore, sv } = estraiVoto(dati, tipo);
       const fuoriRosa = nome !== "Squadra" && rosa.indexOf(nome) === -1;
 
       const tdNomeVoto = document.createElement("td");
