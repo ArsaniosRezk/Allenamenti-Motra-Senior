@@ -7,10 +7,8 @@
    ---------------------------------------------------------
    MV allenamenti = mediaVoti x (PESO_BASE + PESO_PRESENZA x tassoPresenza)
    Sia i voti delle sedute sia la MV sono limitati alla scala 1-10.
-   Chi c'e' sempre tiene la media piena dei suoi voti.
-   La vecchia formula (bonus 5% per presenza, penalita' 10% per assenza)
-   cresceva senza limite: a 20 allenamenti la media raddoppiava e a 10
-   assenze si azzerava.
+   Con i pesi attuali la MV e' la media piena dei voti ricevuti:
+   presenze e assenze vengono contate senza modificare la media.
 
    MV partite = media pura dei voti effettivamente presi.
    S.V. = presente ma non sceso in campo: conta come presenza, non entra
@@ -21,8 +19,8 @@
    Da quel momento in poi pero' contano TUTTI gli eventi, anche per chi
    non e' piu' in rosa: vedi la nota su nomiStorici.
    ========================================================= */
-export const PESO_BASE = 0.7;
-export const PESO_PRESENZA = 0.3;
+export const PESO_BASE = 1;
+export const PESO_PRESENZA = 0;
 export const VOTI_MV3 = 3;
 
 /* =========================================================
@@ -92,9 +90,8 @@ export function nomiEvento(ev, tipo, rosa) {
    La differenza con nomiEvento non e' un dettaglio. Contando gli extra
    evento per evento, un ex giocatore entrava nel conteggio solo negli
    eventi in cui era presente: presenze e disponibili coincidevano
-   sempre, quindi risultava al 100% di presenza e la sua MV non veniva
-   mai corretta. A parita' di voti e di presenze scavalcava in classifica
-   chi e' ancora in rosa. */
+   sempre, quindi risultava al 100% di presenza. Il conteggio deve
+   restare corretto anche se la presenza non modifica piu' la MV. */
 export function nomiStorici(eventi, tipo, rosa) {
   const base = tipo === "allenamento" ? [...rosa] : [...rosa, "Squadra"];
   const noti = new Set(base);

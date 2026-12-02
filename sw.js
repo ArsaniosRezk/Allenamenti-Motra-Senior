@@ -8,7 +8,7 @@
    - richieste al Realtime Database -> mai intercettate.
 */
 
-const VERSIONE = "v6";  // v6: icone PNG per squadra (normali e maskable) al posto di favicon.svg
+const VERSIONE = "v7";  // v7: nessuna penalizzazione per le assenze agli allenamenti
 const CACHE_SHELL = "motra-shell-" + VERSIONE;
 const CACHE_STATICI = "motra-statici-" + VERSIONE;
 const CACHE_ATTUALI = [CACHE_SHELL, CACHE_STATICI];

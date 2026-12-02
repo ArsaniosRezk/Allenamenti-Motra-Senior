@@ -66,7 +66,9 @@ console.log("\nPESO DI UNA SINGOLA SEDUTA");
 console.log("  venire o non venire sposta la MV di " + pesoSeduta.toFixed(3) +
     " punti (" + ((pesoSeduta / media) * 100).toFixed(1) + "% del voto)");
 console.log("  formula: PESO_PRESENZA x mediaVoti / numeroAllenamenti");
-console.log("  su una stagione piu' lunga la singola assenza pesa meno: e' un rapporto");
+console.log(PESO_PRESENZA === 0
+    ? "  le assenze non modificano la media dei voti"
+    : "  su una stagione piu' lunga la singola assenza pesa meno: e' un rapporto");
 
 /* ---------- verifica sul motore vero, non sulla formula riscritta ---------- */
 console.log("\nCONTROLLO SUL MOTORE DI CALCOLO");

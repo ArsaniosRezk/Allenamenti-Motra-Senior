@@ -225,24 +225,23 @@ contrassegnati con un asterisco.
 
 ```
 votoFinale = limitaTra1e10(voto × (1 + (bonusAtletica + bonusPartitella) × 0.05))
-MV         = limitaTra1e10(mediaVoti × (PESO_BASE + PESO_PRESENZA × tassoPresenza))
+MV         = media dei voti finali effettivamente ricevuti
 ```
 
 I due toggle Atletica e Partitella hanno tre stati (−5% / 0% / +5%) e si
 sommano: al massimo ±10% sul voto della seduta.
 
 La media usa i voti finali delle sedute. Anche i voti storici vengono
-ricondotti alla scala 1-10 in lettura. Con tutte le presenze la MV coincide
-con la media dei voti. Per chi è senza voti, la MV viene mostrata come un
-trattino.
+ricondotti alla scala 1-10 in lettura. Le assenze non penalizzano la MV:
+presenze e assenze vengono conteggiate senza modificare la media.
+Per chi è senza voti, la MV viene mostrata come un trattino.
 
 Il tasso di presenza parte **dal primo allenamento in cui il giocatore
 compare**, così chi si aggrega a stagione iniziata non eredita assenze che
 non gli competono.
 
 Da quel momento in poi però contano **tutti** gli allenamenti, anche per
-chi non è più in rosa: altrimenti risulterebbe presente al 100% e la sua
-MV non verrebbe mai corretta, scavalcando in classifica chi c'è ancora.
+chi non è più in rosa, così il conteggio delle presenze resta corretto.
 
 ### Partita
 
@@ -297,14 +296,14 @@ In cima a `statistiche.js`:
 
 | Costante | Valore | Cosa controlla |
 |---|---|---|
-| `PESO_BASE` | `0.7` | quota di voto che **non** dipende dalla presenza |
-| `PESO_PRESENZA` | `0.3` | quota che la presenza può far guadagnare |
+| `PESO_BASE` | `1` | quota di voto che **non** dipende dalla presenza |
+| `PESO_PRESENZA` | `0` | quota legata alla presenza, disattivata |
 | `VOTI_MV3` | `3` | quanti voti recenti entrano nell'MV3 |
 
 I due pesi vanno cambiati **in coppia**, perché la loro somma sia 1:
 solo così con presenza piena la MV coincide con la media dei voti.
-Alzando `PESO_PRESENZA` conta di più la costanza, abbassandolo conta di
-più il rendimento.
+Con i valori attuali conta solo il rendimento: le assenze non modificano
+la media. Alzando `PESO_PRESENZA` si reintroduce un peso per la presenza.
 
 ### Come si verificano
 
@@ -323,22 +322,21 @@ MV ALLENAMENTI  (media voti 7.00, stagione di 20 allenamenti)
 Presenze    Tasso         MV   Fascia colore
   ----------------------------------------------
   20/20     100%        7.00   buona
-  16/20     80%         6.58   media
-  12/20     60%         6.16   media
-  8/20      40%         5.74   bassa
-  4/20      20%         5.32   bassa
+  16/20     80%         7.00   buona
+  12/20     60%         7.00   buona
+  8/20      40%         7.00   buona
+  4/20      20%         7.00   buona
   0/20      0%             -   nessuna
 
 PESO DI UNA SINGOLA SEDUTA
-  venire o non venire sposta la MV di 0.105 punti (1.5% del voto)
+  venire o non venire sposta la MV di 0.000 punti (0.0% del voto)
 ```
 
 Modifica le costanti, rilancia il comando e vedi subito come si muove la
 classifica prima di toccare i dati veri.
 
-Nota che il peso di una seduta **si diluisce**: è un rapporto, quindi a
-ottobre un'assenza pesa molto e a maggio quasi niente. È inevitabile con
-qualunque formula basata su percentuali, ed è anche corretto.
+Con `PESO_PRESENZA = 0`, una singola assenza non ha alcun effetto sulla MV,
+indipendentemente dalla durata della stagione.
 
 ### Gli altri valori regolabili
 
